@@ -31,7 +31,7 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
 
     const [createForm, setCreateForm] = useState({
         offer_name: "", offer_on: "All Items", gender: "all", discount_type: "Percentage",
-        min_order_value: "", discount: "", min_order_value_type: "",
+        min_order_value: "", discount: "", min_order_value_type: "amount",
         buy_x: "1", buy_y: "1", item_1_offer_on: "All Items", buy_item_1: "",
         item_2_offer_on: "All Items", buy_item_2: "", combo_price: "",
         only_for: null, type: "amount",
@@ -39,7 +39,8 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
  
     // Helper to keep original state update logic clean
     const updateForm = (updates) => setCreateForm(prev => ({ ...prev, ...updates }));
-
+    console.log(createForm,'createfrmm');
+    
     useEffect(() => {
         const fetchData = async () => {
             try {

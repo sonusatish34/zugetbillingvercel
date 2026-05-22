@@ -80,8 +80,7 @@ function Page() {
 
   return (
     <div className='flex flex-col gap-y-6 lg:pt-6 max-w-7xl mx-auto px-4'>
-      
-      {/* Google Maps Visual Reference Section */}
+
       <div className="w-full rounded-2xl overflow-hidden shadow-lg border border-gray-200 bg-white p-2">
         <h3 className="text-md font-bold text-gray-800 p-3 flex items-center gap-2">
           🗺️ Active Delivery Ranges Overview
