@@ -14,6 +14,7 @@ import { TodayOrdersCard } from '@/components/features/TodayOrdersCard';
 import { TotalIncomeChart } from '@/components/features/TotalIncomeChart';
 import { TopSalesChart } from '@/components/features/TopSalesChart';
 
+export const runtime = "edge"
 // interface MerchantHomeData {
 //   storeName?: string;
 //   storeId?: string;
