@@ -6,7 +6,7 @@ import { AddZoneSlotPayload, SlotPrice } from '@/types/slot';
 const ZoneSlotForm = () => {
   // Initial state mimicking one of the slots from image_a28118.png
   const [formData, setFormData] = useState<AddZoneSlotPayload>({
-    app_user_id: 85,
+    app_user_id: Number(localStorage.getItem('app_user_id'))|| 0,
     zone_id: 2,
     slot_date: new Date().toISOString().split('T')[0],
     slot_timing: "12 AM - 3 PM",
@@ -33,11 +33,12 @@ const ZoneSlotForm = () => {
   const handleSubmit = async () => {
     setLoading(true);
     try {
+      const ds = String(localStorage.getItem('dkl'));
       const response = await fetch('https://dev.zuget.com/admin/add-zone-slots', {
         method: 'POST',
         headers: {
           'accept': 'application/json',
-          'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX3Bob25lIjoiOTc4ODkzNjYxNCJ9.RcMxNWXqsNknXJPRdkKZ4GqcuI3ZuBptl3DbG20mSgw', // Use environment variables for real apps
+          'Authorization': ds,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(formData),
@@ -58,16 +59,14 @@ const ZoneSlotForm = () => {
   return (
     <div className="p-6 bg-gray-50 min-h-screen">
       <div className="max-w-6xl mx-auto bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-        
         {/* Header Section */}
         <h2 className="text-xl font-bold text-slate-800 mb-6">{formData.slot_timing} Slot</h2>
-
         {/* Pricing Grid - Based on image_a28118.png columns */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
           {formData.slot_price.map((slot, index) => (
             <div key={index} className="flex flex-col space-y-2">
               <label className="text-xs font-semibold text-gray-500">
-                Price Upto {slot.max_km}km <span className="text-red-500">*</span>
+                Price Upto {slot.max_km} km <span className="text-red-500">*</span>
               </label>
               <div className="relative">
                 <span className="absolute left-3 top-2 text-gray-400">₹</span>

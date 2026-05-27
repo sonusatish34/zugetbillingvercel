@@ -186,7 +186,7 @@ function DeliveryZoneMap() {
             </div>
           )}
         </div>
-        <div className='h-[400px]'>
+        <div className='h-[600px]'>
           <GoogleMap
             mapContainerStyle={containerStyle}
             center={center}
@@ -262,15 +262,15 @@ function DeliveryZoneMap() {
           )}
         </div>
 
-        <p className='bg-red-600'>klkl</p>
+        {/* <p className='bg-red-600'>klkl</p> */}
       </div>
-      <p>klklk</p>
-      <div>
+      <p className='py-5 bg-or'>Area Names</p>
+      <ul className='flex flex-wrap gap-x-4'>
         {zonesData?.data?.map((item,index)=>(
-          <p key={index}>{item.zone_name}</p>
+          <li className={`border rounded-lg bg-${item.zone_type}-300 text-black p-1 w-44 text-center` }key={index}>{item.zone_name}</li>
         ))}
         
-      </div>
+      </ul>
     </div>
   ) : <div className="text-center py-20">Loading Delivery Dashboard...</div>;
 }

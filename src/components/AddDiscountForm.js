@@ -32,14 +32,15 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
     const [createForm, setCreateForm] = useState({
         offer_name: "", offer_on: "All Items", gender: "all", discount_type: "Percentage",
         min_order_value: "", discount: "", min_order_value_type: "amount",
-        buy_x: "1", buy_y: "1", item_1_offer_on: "All Items", buy_item_1: "",
-        item_2_offer_on: "All Items", buy_item_2: "", combo_price: "",
+        buy_x: "1", buy_y: "1",  buy_item_1: "",
+         buy_item_2: "", combo_price: "",
         only_for: null, type: "amount",
     });
  
     // Helper to keep original state update logic clean
     const updateForm = (updates) => setCreateForm(prev => ({ ...prev, ...updates }));
-    console.log(createForm,'createfrmm');
+    
+    console.log(createForm,'createfrom');
     
     useEffect(() => {
         const fetchData = async () => {
@@ -86,9 +87,9 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
 
             if (isCombo) {
                 finalOfferOn = JSON.stringify({
-                    item_1_offer_on: createForm.item_1_offer_on,
+                    // item_1_offer_on: createForm.item_1_offer_on,
                     buy_item_1: createForm.buy_item_1,
-                    item_2_offer_on: createForm.item_2_offer_on,
+                    // item_2_offer_on: createForm.item_2_offer_on,
                     buy_item_2: createForm.buy_item_2,
                     combo_price: Number(createForm.combo_price)
                 });
@@ -123,8 +124,8 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
                 setCreateForm({
                     offer_name: "", offer_on: "All Items", gender: "all", discount_type: "Percentage",
                     min_order_value: "", discount: "", min_order_value_type: "",
-                    buy_x: "1", buy_y: "1", item_1_offer_on: "All Items", buy_item_1: "",
-                    item_2_offer_on: "All Items", buy_item_2: "", combo_price: "",
+                    buy_x: "1", buy_y: "1", buy_item_1: "",
+                    item_2_offer_on: "", buy_item_2: "", combo_price: "",
                     only_for: null, type: "amount",
                 });
                 Swal.fire({ icon: 'success', title: 'Success!', timer: 2000, showConfirmButton: false });
@@ -208,8 +209,8 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
                     {!isCombo && <div className={headerClass}>Offer On</div>}
                     {isCombo ? (
                         <>
-                            <div className={headerClass}>Item 1 Offer On</div><div className={headerClass}>Buy Item 1</div>
-                            <div className={headerClass}>Item 2 Offer On</div><div className={headerClass}>Buy Item 2</div>
+                            <div className={headerClass}>Gender</div><div className={headerClass}>Buy Item 1</div>
+                            <div className={headerClass}>Buy Item 2</div>
                             <div className={headerClass}>Combo Price</div>
                         </>
                     ) : isBuyXGetY ? (
@@ -233,21 +234,21 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
 
                     {isCombo ? (
                         <>
-                            <ItemSelect valKey="offer_on" />
+                            <GenderSelect />
                             <div className="px-4">
                                 <select className={inputClass} onChange={e => updateForm({ buy_item_1: e.target.value })}>
                                     <option value="">Select Item</option>
                                     {itemList.map(i => <option key={i.name} value={i.name}>{i.name}</option>)}
                                 </select>
                             </div>
-                            <ItemSelect valKey="offer_on" />
+                            {/* <ItemSelect valKey="offer_on" /> */}
                             <div className="px-4">
                                 <select className={inputClass} onChange={e => updateForm({ buy_item_2: e.target.value })}>
                                     <option value="">Select Item</option>
                                     {itemList.map(i => <option key={i.name} value={i.name}>{i.name}</option>)}
                                 </select>
                             </div>
-                            <div className="px-4"><input className={inputClass} type="number" value={createForm.combo_price} onChange={e => updateForm({ combo_price: e.target.value })} /></div>
+                            <div className="px-4"><input className={inputClass} type="text" placeholder="eg: 2199" value={createForm.combo_price} onChange={e => updateForm({ combo_price: e.target.value })} /></div>
                         </>
                     ) : isBuyXGetY ? (
                         <>
