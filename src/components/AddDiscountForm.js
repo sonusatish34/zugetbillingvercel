@@ -32,16 +32,16 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
     const [createForm, setCreateForm] = useState({
         offer_name: "", offer_on: "All Items", gender: "all", discount_type: "Percentage",
         min_order_value: "", discount: "", min_order_value_type: "amount",
-        buy_x: "1", buy_y: "1",  buy_item_1: "",
-         buy_item_2: "", combo_price: "",
+        buy_x: "1", buy_y: "1", buy_item_1: "",
+        buy_item_2: "", combo_price: "",
         only_for: null, type: "amount",
     });
- 
+
     // Helper to keep original state update logic clean
     const updateForm = (updates) => setCreateForm(prev => ({ ...prev, ...updates }));
-    
-    console.log(createForm,'createfrom');
-    
+
+    console.log(createForm, 'createfrom');
+
     useEffect(() => {
         const fetchData = async () => {
             try {
@@ -134,7 +134,7 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
         } catch (err) {
             Swal.fire({ icon: 'error', title: 'Error', text: 'Failed to add discount.' });
         } finally { setLoading(false); setImagePreview(null); }
-    }; 
+    };
 
     // Shared UI classes
     const headerClass = "text-[12px] font-bold text-[#1e293b] py-4 px-4 whitespace-nowrap";
@@ -218,7 +218,7 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
                     ) : (
                         <>
                             <div className={headerClass}>Gender</div>
-                            <div className={headerClass}>{isTiered ? "Offer for" : isLoyalty ? "Cashback" : isItemGift ? "Item Name" : "Add Discount"}</div>
+                            <div className={headerClass}>{isTiered ? "Only For" : isLoyalty ? "Cashback" : isItemGift ? "Item Name" : "Add Discount"}</div>
                             <div className={headerClass}>{isLoyalty ? "After N Orders" : "Min Order Value"}</div>
                         </>
                     )}
@@ -262,12 +262,21 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
                             <ItemSelect valKey="offer_on" />
                             <GenderSelect />
                             <div className="flex px-4 items-center">
-                                <input
+                                {isItemGift && <input
                                     className={inputClass}
                                     // Add || "" to ensure the value is never null
                                     value={(isTiered || isItemGift ? createForm.only_for : createForm.discount) || ""}
                                     onChange={e => updateForm({ [isTiered || isItemGift ? 'only_for' : 'discount']: e.target.value })}
-                                />
+                                />}
+                                {isTiered && 
+                                <select className={inputClass} value={createForm.only_for || "Silver"} onChange={e => updateForm({ only_for: e.target.value })}  >
+
+                                    {/* className={inputClass} value={createForm.gender || "all"} onChange={e => updateForm({ gender: e.target.value } */}
+                                    <option value={'Silver'}>Silver</option>
+                                    <option value={'Gold'}>Gold</option>
+                                    <option value={'PLatinum'}>PLatinum</option>
+                                </select>
+                                }
                                 {!isTiered && !isItemGift && !isLoyalty && <span className="ml-1">{createForm.discount_type === "Percentage" ? '%' : '₹'}</span>}
                             </div>
                             <div className="flex px-4">
@@ -325,7 +334,7 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
                             Add Offer
                         </button>
                     </div>
-                    
+
                 </div>
             </div>
         </div>
