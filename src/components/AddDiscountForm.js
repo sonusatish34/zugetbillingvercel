@@ -268,6 +268,7 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
                                     value={(isTiered || isItemGift ? createForm.only_for : createForm.discount) || ""}
                                     onChange={e => updateForm({ [isTiered || isItemGift ? 'only_for' : 'discount']: e.target.value })}
                                 />}
+                                
                                 {isTiered && 
                                 <select className={inputClass} value={createForm.only_for || "Silver"} onChange={e => updateForm({ only_for: e.target.value })}  >
 
@@ -275,9 +276,10 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
                                     <option value={'Silver'}>Silver</option>
                                     <option value={'Gold'}>Gold</option>
                                     <option value={'PLatinum'}>PLatinum</option>
-                                </select>
-                                }
+                                </select>}
+
                                 {!isTiered && !isItemGift && !isLoyalty && <span className="ml-1">{createForm.discount_type === "Percentage" ? '%' : '₹'}</span>}
+                                {isLoyalty && <input className={inputClassx} placeholder="eg: 500" value={createForm.discount} onChange={e => updateForm({ discount: e.target.value })} />}
                             </div>
                             <div className="flex px-4">
                                 {isLoyalty ? (
