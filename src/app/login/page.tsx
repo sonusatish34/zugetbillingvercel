@@ -119,7 +119,7 @@ const Login = ({ role = "user" }) => {
               value={phoneNumber}
               disabled={loading}
               onChange={(e) => setPhoneNumber(e.target.value.replace(/[^0-9]/g, "").slice(0, 10))}
-              className="w-full p-3 bg-gray-100 dark:bg-gray-700 rounded-lg outline-none"
+              className="w-full p-3 lg:text-2xl tracking-widest bg-gray-100 dark:bg-gray-700 rounded-lg outline-none"
               placeholder="WhatsApp number"
             />
             {error && <p className="text-red-400 text-sm">{error}</p>}

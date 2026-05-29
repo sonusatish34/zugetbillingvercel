@@ -279,7 +279,7 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
                                 </select>}
 
                                 {!isTiered && !isItemGift && !isLoyalty && <span className="ml-1">{createForm.discount_type === "Percentage" ? '%' : '₹'}</span>}
-                                {isLoyalty && <input className={inputClassx} placeholder="eg: 500" value={createForm.discount} onChange={e => updateForm({ discount: e.target.value })} />}
+                                {isLoyalty && <input className={inputClass} placeholder="eg: 500" value={createForm.discount} onChange={e => updateForm({ discount: e.target.value })} />}
                             </div>
                             <div className="flex px-4">
                                 {isLoyalty ? (

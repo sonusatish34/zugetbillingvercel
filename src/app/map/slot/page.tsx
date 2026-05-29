@@ -33,7 +33,7 @@ const ZoneSlotForm = () => {
   const handleSubmit = async () => {
     setLoading(true);
     try {
-      const ds = String(localStorage.getItem('dkl'));
+      const ds = String(localStorage.getItem(`${localStorage.getItem('user_phone')}_token`));
       const response = await fetch('https://dev.zuget.com/admin/add-zone-slots', {
         method: 'POST',
         headers: {
