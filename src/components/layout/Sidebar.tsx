@@ -29,6 +29,7 @@ import {
   Upload,
   DatabaseZapIcon,
   BadgeIndianRupee,
+  MapIcon
 
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -50,6 +51,7 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
   '/inventory/total': Package,
   '/inventory/upload': Upload,
   '/discounts': BadgeIndianRupee,
+  '/map': MapIcon,
   '/inventory/ziptocsv': DatabaseZapIcon,
   '/inventory/low-quantity': AlertTriangle,
   '/inventory/add': PlusCircle,

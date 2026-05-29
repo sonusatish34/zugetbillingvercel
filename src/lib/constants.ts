@@ -25,7 +25,8 @@ export const SIDEBAR_MENU = {
   inventory: {
     label: "Inventory",
     children: [
-      { label: "DIscounts", href: "/discounts" },
+      { label: "Discounts", href: "/discounts" },
+      { label: "Dilevery Map", href: "/map" },
       { label: "Bar Code Pending", href: "/inventory/total" },
       { label: "Upload CSV", href: "/inventory/upload" },
       { label: "Zip to CSV Converter", href: "/inventory/ziptocsv" },

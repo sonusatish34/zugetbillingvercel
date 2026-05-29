@@ -265,7 +265,7 @@ function DeliveryZoneMap() {
         {/* <p className='bg-red-600'>klkl</p> */}
       </div>
       <p className='py-5 bg-or'>Area Names</p>
-      <ul className='flex flex-wrap gap-x-4'>
+      <ul className='flex flex-wrap gap-4'>
         {zonesData?.data?.map((item,index)=>(
           <li className={`border rounded-lg bg-${item.zone_type}-300 text-black p-1 w-44 text-center` }key={index}>{item.zone_name}</li>
         ))}
