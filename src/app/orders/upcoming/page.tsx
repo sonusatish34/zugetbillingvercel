@@ -136,7 +136,7 @@ export default function TotalItemsPage() {
       header: 'Amount',
       accessorKey: 'final_amount',
       cell: ({ row }) => (
-        <div className="text-right">
+        <div className="text-left">
           <div className="font-semibold">₹{row.original.final_amount}</div>
           <div className="text-xs text-gray-500">{row.original.payment_method}</div>
         </div>

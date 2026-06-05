@@ -26,7 +26,7 @@ const OrderItemCard = memo<{ item: OrderDetail['orderList'][0] }>(({ item }) => 
       <p className="text-sm text-secondary">Qty : [{item.qty.join(', ')}]</p>
       <p className="text-sm text-secondary">Size : {item.size}</p>
     </div>
-    <div className="text-right">
+    <div className="text-center">
       <p className="text-lg font-bold text-primary">{item.amount}/-</p>
     </div>
   </div>
