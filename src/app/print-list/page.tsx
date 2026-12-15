@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
+import { getAuthToken } from "@/lib/auth";
 import React from "react";
 import { FaEdit, FaSave, FaTimes, FaPrint } from "react-icons/fa";
-import heic2any from "heic2any";
+import { API_BASE_URL } from "@/api/config";
 
-const API_BASE = "https://dev.zuget.com";
+const API_BASE = API_BASE_URL;
 
 export default function PrintListPage() {
   const [items, setItems] = useState<any[]>([]);
@@ -14,7 +15,7 @@ export default function PrintListPage() {
   const [isUpdating, setIsUpdating] = useState(false);
 
   const sizes = ["xs", "s", "m", "l", "xl", "xxl", "xxxl", "xxxxl"];
-  const token = typeof window !== "undefined" ? localStorage.getItem((localStorage.getItem("user_phone") || "") + "_token") || "" : "";
+  const token = getAuthToken();
 
   const fetchItems = async () => {
     const params = new URLSearchParams(window.location.search);
@@ -40,6 +41,7 @@ export default function PrintListPage() {
 
     let fileToProcess = file;
     if (file.name.toLowerCase().endsWith(".heic")) {
+      const { default: heic2any } = await import("heic2any");
       const converted = await heic2any({ blob: file, toType: "image/jpeg" });
       fileToProcess = new File([Array.isArray(converted) ? converted[0] : converted], "image.jpg", { type: "image/jpeg" });
     }

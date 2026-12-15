@@ -4,6 +4,7 @@ import axios from "axios";
 import { PlusCircle, Image as ImageIcon, Loader2 } from "lucide-react";
 import Swal from "sweetalert2";
 import Select from 'react-select';
+import { API_BASE_URL } from "@/api/config";
 
 const CATEGORIES = ["Price Based", "Bundle", "Cashback", "Loyalty", "Item Gift"];
 const DISCOUNT_OPTIONS = {
@@ -45,7 +46,7 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
     useEffect(() => {
         const fetchData = async () => {
             try {
-                const res = await fetch(`https://dev.zuget.com/util/item_name_list`, {
+                const res = await fetch(`${API_BASE_URL}/util/item_name_list`, {
                     headers: { Accept: "application/json", Authorization: tokenAuth },
                 });
                 const json = await res.json();
@@ -73,7 +74,7 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
             if (fileInputRef.current?.files[0]) {
                 const formdata = new FormData();
                 formdata.append("file", fileInputRef.current.files[0]);
-                const res = await fetch(`https://dev.zuget.com/s3/image-file`, {
+                const res = await fetch(`${API_BASE_URL}/s3/image-file`, {
                     method: "POST", headers: { Authorization: tokenAuth }, body: formdata,
                 });
                 const result = await res.json();
@@ -116,7 +117,7 @@ export default function AddDiscountForm({ tokenAuth, app_user_id, store_id, onSu
                 min_order_value_type: finalMinOrderType
             };
 
-            const response = await axios.post('https://dev.zuget.com/admin/add-discount', payload, {
+            const response = await axios.post(`${API_BASE_URL}/admin/add-discount`, payload, {
                 headers: { 'Authorization': tokenAuth, 'Content-Type': 'application/json' }
             });
 

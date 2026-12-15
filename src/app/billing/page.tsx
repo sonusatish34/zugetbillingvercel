@@ -18,6 +18,13 @@ export default function BillingSystem() {
   const { theme } = useTheme();
   const [products, setProducts] = useState<Product[]>([]);
   const [paymentMode, setPaymentMode] = useState("UPI");
+  const [storeName, setStoreName] = useState("n/a");
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setStoreName(localStorage.getItem("store_name") || "n/a");
+    }
+  }, []);
 
   /* ================= BARCODE SCANNER ================= */
   useEffect(() => {
@@ -91,7 +98,7 @@ export default function BillingSystem() {
   const removeItem = (id: string) => {
     setProducts((prev) => prev.filter((p) => p.id !== id));
   };
-  const [storeName, setStoreName] = useState('dsdsd');
+
   return (
     <div
       className={`min-h-screen max-w-3xl p-6 transition-colors duration-300`}
@@ -110,7 +117,7 @@ export default function BillingSystem() {
             <div className="text-xs bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-300 ">
               <p className="flex flex-col gap-y-2 pt-4">
                 <label> Billed By</label>
-                <input className="bg-gray-100 outline-none p-2 capitalize" placeholder={localStorage.getItem('store_name') || 'n/a'} type="text" />
+                <input className="bg-gray-100 outline-none p-2 capitalize" placeholder={storeName} type="text" />
               </p>
             </div>
           </div>

@@ -1,12 +1,14 @@
 "use client";
 import { toast, Toaster } from 'react-hot-toast';
 import { useEffect, useState, useCallback } from "react";
+import { getAuthToken } from "@/lib/auth";
 import { v4 as uuidv4 } from "uuid";
 import heic2any from "heic2any"; // Add this to your imports
 import React from "react";
 import { log } from "util";
 import { FaSave, FaClone, FaPrint } from "react-icons/fa";
-const API_BASE = "https://dev.zuget.com";
+import { API_BASE_URL } from "@/api/config";
+const API_BASE = API_BASE_URL;
 const LOCAL_API_BASE = "http://localhost:5000";
 
 /* ---------------- TYPES ---------------- */
@@ -122,7 +124,7 @@ export default function ProductTable() {
     const [listItems, setListItems] = useState<ItemDetails[]>([]);
     const [openListId, setOpenListId] = useState<number | null>(null);
 
-    const authtoken = typeof window !== "undefined" ? localStorage.getItem((localStorage.getItem("user_phone") || "") + "_token") || "" : "";
+    const authtoken = getAuthToken();
 
     /* -------- Fetch Lists (accordion right side) -------- */
 

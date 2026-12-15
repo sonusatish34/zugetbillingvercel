@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { DateRangePicker, type DateRange } from '@/components/ui/DateRangePicker';
 import { useTheme } from '@/contexts/ThemeContext';
 import { SIDEBAR_MENU } from '@/lib/constants';
-
+import Link from 'next/link';
 interface HeaderProps {
   onMenuClick?: () => void;
 }
@@ -165,13 +165,13 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
         <div className="flex items-center gap-1 sm:gap-2 md:gap-4 shrink-0">
           {/* Search - Hidden on mobile */}
           {/* Date Range Picker */}
-          <div className="hidden lg:block w-56 lg:w-72">
+          {/* <div className="hidden lg:block w-56 lg:w-72">
             <DateRangePicker
               value={dateRange}
               onChange={setDateRange}
               placeholder="Select date range"
             />
-          </div>
+          </div> */}
           <div className="hidden md:block lg:w-64">
             <Input
               type="text"
@@ -189,7 +189,7 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
               <Bell className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600 dark:text-gray-300" />
               <span className="absolute top-0.5 right-0.5 w-2 h-2 bg-red-500 rounded-full"></span>
             </button>
-            <button
+            {/* <button
               onClick={toggleTheme}
               className="hidden sm:block p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors shrink-0"
             >
@@ -202,12 +202,18 @@ export const Header: React.FC<HeaderProps> = ({ onMenuClick }) => {
               ) : (
                 <Moon className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" />
               )}
-            </button>
+            </button> */}
             <button className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors shrink-0">
               <div className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 bg-purple-600 rounded-full flex items-center justify-center">
-                <span className="text-white text-xs sm:text-sm font-medium">S</span>
+                {/* <Link href={'/manage/profile'} className="text-white text-xs sm:text-sm font-medium uppercase">{String(localStorage.getItem('store_name')).slice(0,1)}</Link> */}
               </div>
             </button>
+            {/* <p>{(localStorage.getItem('store_name'))}</p> */}
+            {/* <p>{('First Second Third').split(' ').map(word =>word[0]).join('')}</p> */}
+
+            <p>
+              {/* {'First Second Third'}.split(' ').map(word => word[0]).join('') */}
+            </p>
           </div>
         </div>
       </div>

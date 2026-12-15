@@ -1,6 +1,6 @@
 import React from 'react';
 import { Card, CardContent } from '@/components/ui/Card';
-import { FileText, Users, DollarSign, ShoppingCart } from 'lucide-react';
+import { FileText, Users, IndianRupee, ShoppingCart } from 'lucide-react';
 import { OverviewStats } from '@/types';
 
 interface OverviewCardsProps {
@@ -11,7 +11,7 @@ export const OverviewCards: React.FC<OverviewCardsProps> = ({ stats }) => {
   const items = [
     { label: 'Invoices', value: stats.invoices.toLocaleString(), icon: FileText },
     { label: 'Customers', value: stats.customers.toLocaleString(), icon: Users },
-    { label: 'Amount Due', value: stats.amountDue, icon: DollarSign },
+    { label: 'Amount Due', value: stats.amountDue, icon: IndianRupee },
     { label: 'Today Orders', value: stats.todayOrders.toLocaleString(), icon: ShoppingCart },
   ];
 
@@ -26,7 +26,7 @@ export const OverviewCards: React.FC<OverviewCardsProps> = ({ stats }) => {
               <div key={index} className="text-center sm:text-left">
                 <div className="flex items-center gap-2 mb-2 justify-center sm:justify-start">
                   <IconComponent className="w-4 h-4 sm:w-5 sm:h-5 icon-purple shrink-0" />
-                  <p className="text-lg sm:text-xl md:text-2xl font-bold text-primary">{item.value}</p>
+                  <p className="text-lg sm:text-md md:text-md font-bold text-primary">{item.value}</p>
                 </div>
                 <p className="text-xs sm:text-sm text-secondary">{item.label}</p>
               </div>

@@ -6,10 +6,10 @@ export interface SlotPrice {
 }
 
 export interface AddZoneSlotPayload {
-  app_user_id: number;
-  zone_id: number;
+  app_user_id: any;
   slot_date: string; // YYYY-MM-DD
   slot_timing: string;
+  zone_type: string;
   slot_price: SlotPrice[];
   min_gaurantee_amount: number;
   no_of_people: number;

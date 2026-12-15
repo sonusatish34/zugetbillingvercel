@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { getAuthToken } from "@/lib/auth";
 import { FileUp, ChevronRight, Download, ImageDown } from "lucide-react";
+import { API_BASE_URL } from "@/api/config";
 
 type UploadItem = {
   _id: number;
@@ -58,10 +60,10 @@ export default function UploadZipPage() {
   const fetchUploads = async () => {
     try {
       const res = await fetch(
-        "https://dev.zuget.com/admin/uploaded-zips",
+        `${API_BASE_URL}/admin/uploaded-zips`,
         {
           headers: {
-            Authorization: localStorage.getItem(`${localStorage.getItem("user_phone")}_token`) || "",
+            Authorization: getAuthToken(),
             Accept: "application/json",
           },
         }
@@ -91,13 +93,12 @@ export default function UploadZipPage() {
       setLoading(true);
 
       const res = await fetch(
-        "https://dev.zuget.com/admin/upload-zip",
+        `${API_BASE_URL}/admin/upload-zip`,
         {
           method: "POST",
           headers: {
             Accept: "application/json",
-
-            Authorization: localStorage.getItem(`${localStorage.getItem("user_phone")}_token`) || "",
+            Authorization: getAuthToken(),
           },
           body: formData,
         }

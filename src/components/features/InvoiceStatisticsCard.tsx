@@ -23,10 +23,10 @@ export const InvoiceStatisticsCard: React.FC<InvoiceStatisticsCardProps> = ({ da
           {items.map((item, index) => {
             const IconComponent = item.icon;
             return (
-              <div key={index} className="flex items-start gap-2">
+              <div key={index} className="flex items-start gap-1">
                 <IconComponent className="w-4 h-4 sm:w-5 sm:h-5 icon-purple mt-1 shrink-0" />
                 <div className="min-w-0">
-                  <p className="text-base sm:text-lg md:text-xl font-bold text-primary truncate">{item.value}</p>
+                  <p className="text-base sm:text-md md:text-md font-bold text-primary truncate">{item.value}</p>
                   <p className="text-xs sm:text-sm text-secondary mt-1 truncate">{item.label}</p>
                 </div>
               </div>

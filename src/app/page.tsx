@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useEffect } from 'react';
+import { getAuthorizationHeader } from '@/lib/auth';
 import { WelcomeBanner } from '@/components/features/WelcomeBanner';
 import { OverviewCards } from '@/components/features/OverviewCards';
 import { SalesAnalyticsCard } from '@/components/features/SalesAnalyticsCard';
@@ -13,7 +14,8 @@ import { RecentTransactions } from '@/components/features/RecentTransactions';
 import { TodayOrdersCard } from '@/components/features/TodayOrdersCard';
 import { TotalIncomeChart } from '@/components/features/TotalIncomeChart';
 import { TopSalesChart } from '@/components/features/TopSalesChart';
-
+import { useRouter } from 'next/navigation';
+import { API_BASE_URL } from '@/api/config';
 // export const runtime = "edge"
 // interface MerchantHomeData {
 //   storeName?: string;
@@ -40,17 +42,17 @@ interface TodayOrdersData {
 export default function Dashboard() {
   const [welcomeData, setWelcomeData] = useState<MerchantHomeData | null>(null)
   // console.log(welcomeData, 'welcjneddata');
-
+  const router = useRouter();
   useEffect(() => {
     async function checkAuth() {
       try {
         const response = await fetch(
-          "https://dev.zuget.com/admin/merchant-home",
+          `${API_BASE_URL}/admin/merchant-home`,
           {
             method: "GET",
             headers: {
               accept: "application/json",
-              Authorization: localStorage.getItem(`${localStorage.getItem("user_phone")}_token`) || "",
+              Authorization: getAuthorizationHeader(),
             },
           }
         );
@@ -60,11 +62,18 @@ export default function Dashboard() {
         // console.log(result.data.store_name,'result.data.store_name');
         localStorage.setItem("store_name", result.data.store_name);
         localStorage.setItem("store_id", result.data.store_id);
+        localStorage.setItem("store_owner_name", result.data.owner_name);
       } catch (error) {
         console.error(error);
       }
     }
-    checkAuth();
+    if(localStorage.getItem("user_phone"))
+    {
+      checkAuth();
+    }
+    else{
+      router.push('/login')
+    }
 
 
   }, []);
@@ -77,14 +86,14 @@ useEffect(() => {
   const overviewStats = {
     invoices: 1041,
     customers: 3642,
-    amountDue: '₹1,642',
+    amountDue: '1,642',
     todayOrders: 2150,
   };
 
   const salesAnalytics = {
-    totalSales: '₹40,569',
-    purchase: '₹1,54,220',
-    decSales: '₹10,041',
+    totalSales: '40,569',
+    purchase: '1,54,220',
+    decSales: '10,041',
     decOrders: 12150,
   };
 
@@ -112,7 +121,7 @@ useEffect(() => {
       qty: 2,
       size: 'XL',
       left: 56,
-      price: '₹1,642',
+      price: '1,642',
     },
     {
       itemId: '14545',
@@ -120,7 +129,7 @@ useEffect(() => {
       qty: 2,
       size: 'XL',
       left: 56,
-      price: '₹1,642',
+      price: '1,642',
     },
     {
       itemId: '14545',
@@ -128,7 +137,7 @@ useEffect(() => {
       qty: 2,
       size: 'XL',
       left: 56,
-      price: '₹1,642',
+      price: '1,642',
     },
   ];
 
@@ -203,13 +212,13 @@ useEffect(() => {
     {
       name: 'ZuGet',
       invoiceId: '#INV45478',
-      amount: '+ ₹9989.15',
+      amount: '+ 9989.15',
       date: 'Today',
     },
     {
       name: 'John Carter',
       invoiceId: '#INV45477',
-      amount: '+ ₹989.15',
+      amount: '+ 989.15',
       date: 'Today',
     },
   ];
@@ -289,9 +298,9 @@ useEffect(() => {
           yesterdayTransactions={yesterdayTransactions}
         />
         <TodayOrdersCard
-          onlineSales="₹10,041"
+          onlineSales="10,041"
           onlineOrders={12150}
-          offlineSales="₹10,041"
+          offlineSales="10,041"
           offlineOrders={12150}
         />
         <div className="space-y-4 sm:space-y-6">

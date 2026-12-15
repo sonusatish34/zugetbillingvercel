@@ -1,17 +1,10 @@
-'use client';
 
 import React, { useMemo } from 'react';
 import { ProfilePage as ProfilePageComponent } from '@/components/features/ProfilePage';
-import { ProfileData, PaymentHistoryItem, StoreSetting, InvoiceStatistics } from '@/types';
 
 // Generate mock profile data
-const generateMockProfileData = (): {
-  profileData: ProfileData;
-  paymentHistory: PaymentHistoryItem[];
-  storeSetting: StoreSetting;
-  invoiceStatistics: InvoiceStatistics;
-} => {
-  const profileData: ProfileData = {
+const generateMockProfileData = () => {
+  const profileData = {
     storeId: '12345',
     name: 'Dasari Chandra Shekhar',
     location: 'Medipally, Hyderabad',
@@ -21,7 +14,7 @@ const generateMockProfileData = (): {
     favoriteFor: '8789987',
   };
 
-  const paymentHistory: PaymentHistoryItem[] = [
+  const paymentHistory = [
     { id: '1', method: 'Paypal', invoiceNumber: 'INV4578', amount: '$980', status: 'Paid', date: '2025-03-24' },
     { id: '2', method: 'Stripe', invoiceNumber: 'INV4457', amount: '$241', status: 'Paid', date: '2025-03-25' },
     { id: '3', method: 'Paypal', invoiceNumber: 'INV4565', amount: '$417', status: 'Paid', date: '2025-03-26' },
@@ -32,13 +25,13 @@ const generateMockProfileData = (): {
     { id: '8', method: 'Paypal', invoiceNumber: 'INV4547', amount: '$214', status: 'Paid', date: '2025-03-31' },
   ];
 
-  const storeSetting: StoreSetting = {
+  const storeSetting = {
     freeDelivery: true,
     returnHours: 3,
     returnPerOrder: 3,
   };
 
-  const invoiceStatistics: InvoiceStatistics = {
+  const invoiceStatistics = {
     invoiced: '₹56900.54',
     received: '₹7484.54',
     outstanding: '₹7485.54',
@@ -73,4 +66,3 @@ export default function ProfilePage() {
     </main>
   );
 }
-

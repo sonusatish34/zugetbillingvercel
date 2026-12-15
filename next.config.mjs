@@ -31,6 +31,10 @@
           protocol: 'http',
           hostname: 'ldcars.blr1.digitaloceanspaces.com',
         },
+        {
+          protocol: 'http',
+          hostname: 'cdn.longdrivecars.com',
+        },
       ],
     },
   };

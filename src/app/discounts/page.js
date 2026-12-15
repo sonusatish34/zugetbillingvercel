@@ -1,25 +1,36 @@
     "use client";
     import { useState, useEffect } from "react";
     import axios from "axios";
+    import { getAuthToken } from "@/lib/auth";
     import Swal from 'sweetalert2';
     import AddDiscountForm from "@/components/AddDiscountForm";
     import DiscountsTable from "@/components/DiscountsTable";
     import DiscountComboManager from "@/components/DiscountComboManager";
+    import { API_BASE_URL } from "@/api/config";
     // import { log } from "console";
     // import Layout from "@/components/Layout/Layout";
-    const BASE_URL = "https://dev.zuget.com/admin";
+    const BASE_URL = `${API_BASE_URL}/admin`;
     // var APP_USER_ID = 148;
     // var STORE_ID = 24;
 
     export default function DiscountsPage() {
 
-        const [STORE_ID, setSTORE_ID] = useState(localStorage.getItem('store_id'))
-        const [APP_USER_ID, setAPP_USER_ID] = useState(localStorage.getItem('app_user_id'))
-        const [tokenAuth, setAuthToken] = useState(localStorage.getItem(`${localStorage.getItem('user_phone')}_token`));
+        const [STORE_ID, setSTORE_ID] = useState('');
+        const [APP_USER_ID, setAPP_USER_ID] = useState('');
+        const [tokenAuth, setAuthToken] = useState('');
         const [status, setStatus] = useState('active');
         const [activeDiscounts, setActiveDiscounts] = useState([]);
         const [loading, setLoading] = useState(false);
         const [storeList, setStoreList] = useState([]);
+
+        useEffect(() => {
+            if (typeof window !== 'undefined') {
+                setSTORE_ID(localStorage.getItem('store_id') || '');
+                setAPP_USER_ID(localStorage.getItem('app_user_id') || '');
+                setAuthToken(getAuthToken());
+            }
+        }, []);
+
         // const [storeId, setStoreId] = useState(0);
         // const [appUserId, setAppUserId] = useState(0);
         console.log(tokenAuth, "tokenAuth");
@@ -100,6 +111,8 @@
                 </div>
 
                 {/* Component 2: List of Discounts */}
+                <div className="bg-red- p-2 h-[733px] overflow-y-auto">
+
                 <DiscountsTable
                     discounts={activeDiscounts}
                     loading={loading}
@@ -107,6 +120,7 @@
                     onUpdateDiscount={handleUpdateDiscount}
                     status={status}
                 />
+                </div>
 
                 <DiscountComboManager
                     tokenAuth={tokenAuth}

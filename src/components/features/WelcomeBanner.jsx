@@ -4,18 +4,11 @@ import React, { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { Card } from '@/components/ui/Card';
 
-interface WelcomeBannerProps {
-  imageSrc?: string;
-  imageAlt?: string;
-  storeName?: string;
-  storeId?: string;
-  ownerName?: string;
-}
-
-export const WelcomeBanner: React.FC<WelcomeBannerProps> = ({
+export const WelcomeBanner = ({
   imageSrc,
   imageAlt = 'Welcome illustration',
   storeName,
+  storeId, // accepted for TypeScript/consumers, unused here
   ownerName,
 }) => {
   const [currentTime, setCurrentTime] = useState('');
@@ -45,10 +38,11 @@ export const WelcomeBanner: React.FC<WelcomeBannerProps> = ({
 
     return () => clearInterval(interval);
   }, []);
-  const formatDate = (date: Date) => {
+
+  const formatDate = (date) => {
     const day = date.getDate();
 
-    const getOrdinal = (n: number) => {
+    const getOrdinal = (n) => {
       if (n > 3 && n < 21) return 'th';
       switch (n % 10) {
         case 1: return 'st';
@@ -63,6 +57,7 @@ export const WelcomeBanner: React.FC<WelcomeBannerProps> = ({
 
     return `${day}${getOrdinal(day)} ${month} ${year}`;
   };
+
   return (
     <Card className="bg-linear-to-r from-purple-600 to-purple-700 text-white p-4 sm:p-6 md:p-8">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6">

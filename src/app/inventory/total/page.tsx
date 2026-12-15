@@ -1,10 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
+import { getAuthToken as getAuthTokenFromLib } from "@/lib/auth";
+
+const getAuthToken = getAuthTokenFromLib;
 import React from "react";
 import { FaEdit, FaSave, FaTimes, FaPrint, FaCamera, FaSpinner, FaInbox, FaSearch, FaCheckSquare, FaSquare } from "react-icons/fa";
-import heic2any from "heic2any";
+import { API_BASE_URL } from "@/api/config";
 
-const API_BASE = "https://dev.zuget.com";
+const API_BASE = API_BASE_URL;
 
 const ALPHA_SIZES = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"];
 const NUMERIC_SIZES = Array.from({ length: 11 }, (_, i) => (28 + i * 2).toString());
@@ -23,10 +26,8 @@ export default function PrintListPage() {
   const [printSelections, setPrintSelections] = useState<any[]>([]);
 
   const [showImg, setShowImg] = useState("");
-  const getAuthToken = () => {
-    if (typeof window === "undefined") return "";
-    const phone = localStorage.getItem("user_phone") || "";
-    const token = localStorage.getItem(phone + "_token") || "";
+  const getAuthTokenWithBearer = () => {
+    const token = getAuthToken();
     return token.startsWith("Bearer ") ? token : `Bearer ${token}`;
   };
 
@@ -34,7 +35,7 @@ export default function PrintListPage() {
     setLoading(true);
     try {
       const res = await fetch(`${API_BASE}/admin/total-items?limit=10000&offset=0`, {
-        headers: { Authorization: getAuthToken(), accept: "application/json" },
+        headers: { Authorization: getAuthTokenWithBearer(), accept: "application/json" },
       });
       const result = await res.json();
       if (result.status === "success" && result.data?.total_items) {
@@ -74,6 +75,7 @@ export default function PrintListPage() {
     if (!file) return;
     let fileToProcess = file;
     if (file.name.toLowerCase().endsWith(".heic")) {
+      const { default: heic2any } = await import("heic2any");
       const converted = await heic2any({ blob: file, toType: "image/jpeg" });
       fileToProcess = new File([Array.isArray(converted) ? converted[0] : converted], "image.jpg", { type: "image/jpeg" });
     }

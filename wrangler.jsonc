@@ -1,12 +1,19 @@
 {
-  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "zuget-biling-system",
-  "compatibility_date": "2025-09-27",
   "main": ".open-next/worker.js",
+  "compatibility_date": "2024-12-30",
   "compatibility_flags": [
-    "nodejs_compat"
+    "nodejs_compat",
+    "global_fetch_strictly_public"
   ],
-  "env": {
-    "WORKER_SELF_REFERENCE": "zuget-biling-system"
-  }
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "zuget-biling-system"
+    }
+  ]
 }

@@ -5,7 +5,7 @@ import { FinancialOverviewCards } from '@/components/features/FinancialOverviewC
 import { TransactionsTable } from '@/components/features/TransactionsTable';
 import { Button } from '@/components/ui/Button';
 import { TransactionDetail, FinancialOverview } from '@/types';
-import { Upload, Plus, DollarSign, Wallet, XCircle, TrendingUp } from 'lucide-react';
+import { Upload, Plus, IndianRupee, Wallet, XCircle, TrendingUp } from 'lucide-react';
 
 // Generate mock transactions data
 const generateMockTransactions = (): TransactionDetail[] => {
@@ -35,7 +35,7 @@ const generateMockOverview = (): FinancialOverview[] => {
       value: '₹250,000',
       trend: '5.62% from last month',
       trendType: 'up',
-      icon: DollarSign,
+      icon: IndianRupee,
       iconColor: 'bg-purple-600',
     },
     {

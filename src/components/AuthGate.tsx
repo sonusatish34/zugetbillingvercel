@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { getAuthToken, getAppUserId, getUserRoleId, isFullyAuthenticated } from "@/lib/auth";
 
 export default function AuthGate({
   children,
@@ -21,17 +22,21 @@ export default function AuthGate({
   useEffect(() => {
     if (!isMounted) return;
 
-    // Allow login pages without auth
+    const token = getAuthToken();
+    const userRoleId = getUserRoleId();
+    const appUserId = getAppUserId();
+    const fullyAuthenticated = isFullyAuthenticated();
+
     if (pathname === "/login" || pathname === "/approval-login") {
+      if (fullyAuthenticated) {
+        router.replace("/");
+        return;
+      }
       setReady(true);
       return;
     }
 
-    // Check if user is logged in
-    const userPhone = localStorage.getItem("user_phone");
-    const token = userPhone ? localStorage.getItem(`${userPhone}_token`) : null;
-
-    if (!token) {
+    if (!fullyAuthenticated) {
       router.replace("/login");
       return;
     }

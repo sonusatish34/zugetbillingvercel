@@ -2,11 +2,11 @@
 import { toast, Toaster } from 'react-hot-toast';
 import { useEffect, useState, useCallback } from "react";
 import { v4 as uuidv4 } from "uuid";
-import heic2any from "heic2any"; // Add this to your imports
 import React from "react";
-import { log } from "util";
 import { FaSave, FaClone, FaPrint } from "react-icons/fa";
-const API_BASE = "https://dev.zuget.com";
+import { getAuthToken } from "@/lib/auth";
+import { API_BASE_URL } from "@/api/config";
+const API_BASE = API_BASE_URL;
 const LOCAL_API_BASE = "http://localhost:5000";
 
 /* ---------------- TYPES ---------------- */
@@ -93,19 +93,29 @@ type ProductRow = {
 
 export default function ProductTable() {
   const [isSaving, setIsSaving] = useState<{ [key: number]: boolean }>({});
+  
+  const getAuthTokenFromStorage = getAuthToken;
+
+  const [authToken, setAuthToken] = useState<string>(getAuthTokenFromStorage());
 
   useEffect(() => {
-    // Push state TWICE to create a buffer
+    // Keep your existing window.history pushState logic here...
     window.history.pushState(null, "", window.location.href);
     window.history.pushState(null, "", window.location.href);
-
-    const handlePopState = () => {
-      // Whenever they consume a history state by swiping back, 
-      // immediately push a new one to replace the buffer.
-      window.history.pushState(null, "", window.location.href);
-    };
-
+    const handlePopState = () => { window.history.pushState(null, "", window.location.href); };
     window.addEventListener("popstate", handlePopState);
+
+    const token = getAuthTokenFromStorage();
+    if (token) {
+      setAuthToken(token);
+      fetchLists(token); // Pass token directly to prevent race conditions on mount
+      
+      const loadLists = async () => {
+        const data = await fetchListDetails(token); // Pass token here too
+        setLists(data);
+      };
+      loadLists();
+    }
 
     return () => {
       window.removeEventListener("popstate", handlePopState);
@@ -122,11 +132,12 @@ export default function ProductTable() {
   const [listItems, setListItems] = useState<ItemDetails[]>([]);
   const [openListId, setOpenListId] = useState<number | null>(null);
 
-  const authtoken = typeof window !== "undefined" ? localStorage.getItem((localStorage.getItem("user_phone") || "") + "_token") || "" : "";
+  // const authToken = typeof window !== "undefined" ? localStorage.getItem((localStorage.getItem("user_phone") || "") + "_token") || "" : "";
 
   /* -------- Fetch Lists (accordion right side) -------- */
-
-  const fetchLists = async () => {
+  console.log("hii");
+  
+  const fetchLists = async (token: string) => {
     const res = await fetch(
       `${API_BASE}/admin/list-details?app_user_id=${localStorage.getItem(
         "app_user_id"
@@ -134,7 +145,7 @@ export default function ProductTable() {
       {
         headers: {
           accept: "application/json",
-          Authorization: authtoken,
+          Authorization: token,
         },
       }
     );
@@ -142,6 +153,7 @@ export default function ProductTable() {
     const data = await res.json();
     setSavedLists(data.results || []);
   };
+console.log(authToken,'token');
 
   const fetchListItems = async (listId: number) => {
     if (openListId === listId) {
@@ -159,7 +171,7 @@ export default function ProductTable() {
       {
         headers: {
           accept: "application/json",
-          Authorization: authtoken,
+          Authorization: authToken,
         },
       }
     );
@@ -170,17 +182,24 @@ export default function ProductTable() {
     setOpenListId(listId);
   };
 
-  const API_URL_1 = `${API_BASE}/admin/list-details?app_user_id=${localStorage.getItem(
-    "app_user_id"
-  )}&store_id=${localStorage.getItem("store_id")}`;
+  const getListDetailsUrl = () => {
+    if (typeof window === "undefined") {
+      return `${API_BASE}/admin/list-details?app_user_id=&store_id=`;
+    }
 
-  const fetchListDetails = async (): Promise<ListItem[]> => {
+    const appUserId = localStorage.getItem("app_user_id") || "";
+    const storeId = localStorage.getItem("store_id") || "";
+    return `${API_BASE}/admin/list-details?app_user_id=${appUserId}&store_id=${storeId}`;
+  };
+
+  const fetchListDetails = async (token: string): Promise<ListItem[]> => {
     try {
-      const response = await fetch(API_URL_1, {
+      const listDetailsUrl = getListDetailsUrl();
+      const response = await fetch(listDetailsUrl, {
         method: "GET",
         headers: {
           accept: "application/json",
-          Authorization: authtoken,
+          Authorization: token || authToken,
         },
       });
 
@@ -198,14 +217,7 @@ export default function ProductTable() {
 
   const [lists, setLists] = useState<ListItem[]>([]);
 
-  useEffect(() => {
-    fetchLists();
-    const loadLists = async () => {
-      const data = await fetchListDetails();
-      setLists(data);
-    };
-    loadLists();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  
 
   useEffect(() => {
     console.log("Saved Barcodes:", barcodes);
@@ -228,6 +240,8 @@ export default function ProductTable() {
       file.name.toLowerCase().endsWith(".heic")
     ) {
       try {
+        const { default: heic2any } = await import("heic2any");
+
         // Convert HEIC to JPEG
         const convertedBlob = await heic2any({
           blob: file,
@@ -235,7 +249,7 @@ export default function ProductTable() {
           quality: 0.8, // Optional: compress slightly to save memory
         });
 
-        // heic2any can return an array of blobs if the image is an animation/sequence. 
+        // heic2any can return an array of blobs if the image is an animation/sequence.
         // We just grab the first one.
         fileToSaveAndPreview = Array.isArray(convertedBlob)
           ? convertedBlob[0]
@@ -528,7 +542,7 @@ export default function ProductTable() {
           method: "GET",
           headers: {
             accept: "application/json",
-            Authorization: authtoken,
+            Authorization: authToken,
           },
         }
       );
@@ -591,6 +605,7 @@ export default function ProductTable() {
 
   const genders = ["Men", "Women", "Girl", "Boy", "Unisex"];
   const fetchBrands = async () => {
+    if (!authToken) return;
     const storeId = localStorage.getItem("store_id");
 
     const res = await fetch(
@@ -598,7 +613,7 @@ export default function ProductTable() {
       {
         headers: {
           accept: "application/json",
-          Authorization: authtoken,
+          Authorization: authToken,
         },
       }
     );
@@ -624,6 +639,8 @@ export default function ProductTable() {
   const [colorsList, setColorsList] = useState<any[]>([]);
   // Inside your useEffect (where you fetch fits and patterns):
   useEffect(() => {
+    if (!authToken) return;
+
     // fetchData("/util/fit-categories", setFits);
     fetchData("/util/patterns", setPatterns);
     fetchData("/util/color", setColorsList);
@@ -632,9 +649,12 @@ export default function ProductTable() {
     fetchData("/util/item_name_list", setItemsList);
     fetchData("/util/sleeve-type", setSleevesList);
     fetchData("/util/neck_type", setNecksList);
-    fetchBrands()
+    fetchBrands();
     // ... rest of your brand fetching logic
-  }, []);
+  }, [authToken]);
+
+  console.log(itemsList,'lllllllllll');
+  
 
   const addFilterCategory = async (index: number, categoryValue: string) => {
     const row = rows[index];
@@ -665,7 +685,7 @@ export default function ProductTable() {
         method: "GET",
         headers: {
           accept: "application/json",
-          Authorization: authtoken,
+          Authorization: authToken,
         },
       });
 
@@ -710,7 +730,7 @@ export default function ProductTable() {
         method: "POST", // Changed to POST
         headers: {
           accept: "application/json",
-          Authorization: authtoken,
+          Authorization: authToken,
         },
         body: "", // Empty body as per -d ''
       });
@@ -753,7 +773,7 @@ export default function ProductTable() {
           method: "GET",
           headers: {
             accept: "application/json",
-            Authorization: authtoken,
+            Authorization: authToken,
           },
         }
       );
@@ -767,7 +787,7 @@ export default function ProductTable() {
           {
             headers: {
               accept: "application/json",
-              Authorization: authtoken,
+              Authorization: authToken,
             },
           }
         );
@@ -791,10 +811,12 @@ export default function ProductTable() {
 
 
   const fetchData = async (endpoint: string, setter: Function) => {
+    if (!authToken) return;
+
     const res = await fetch(`${API_BASE}${endpoint}`, {
       headers: {
         Accept: "application/json",
-        Authorization: authtoken,
+        Authorization: authToken,
       },
     });
 
@@ -867,7 +889,7 @@ export default function ProductTable() {
       method: "POST",
       headers: {
         accept: "application/json",
-        Authorization: authtoken,
+        Authorization: authToken,
       },
       body: formdata,
     });
@@ -888,7 +910,7 @@ export default function ProductTable() {
         {
           headers: {
             accept: "application/json",
-            Authorization: authtoken,
+            Authorization: authToken,
           },
         }
       );
@@ -913,7 +935,7 @@ export default function ProductTable() {
     if (!itemName || itemName === "Select") return;
     try {
       const res = await fetch(`${API_BASE}/util/fit-categories?item_name=${encodeURIComponent(itemName)}`, {
-        headers: { accept: "application/json", Authorization: authtoken }
+        headers: { accept: "application/json", Authorization: authToken }
       });
       const json = await res.json();
       if (json.status === "success") {
@@ -1018,7 +1040,7 @@ export default function ProductTable() {
         headers: {
           accept: "application/json",
           "Content-Type": "application/json",
-          Authorization: authtoken,
+          Authorization: authToken,
         },
         body: JSON.stringify(body),
       });
@@ -1098,7 +1120,7 @@ export default function ProductTable() {
         headers: {
           accept: "application/json",
           "Content-Type": "application/json",
-          Authorization: authtoken,
+          Authorization: authToken,
         },
         body: JSON.stringify(body),
       });
@@ -1115,7 +1137,7 @@ export default function ProductTable() {
       console.error(error);
     }
     finally {
-      fetchLists()
+      fetchLists(authToken)
     }
   };
 
@@ -1136,7 +1158,7 @@ export default function ProductTable() {
         method: "DELETE",
         headers: {
           "accept": "application/json",
-          "Authorization": authtoken,
+          "Authorization": authToken,
         },
       });
 
@@ -1191,7 +1213,7 @@ export default function ProductTable() {
       {!prevAddedItems ? (
         <div className="h-screen flex flex-col">
           {/* ... inside the !prevAddedItems condition ... */}
-          <div className="flex-1 overflow-auto border rounded-md">
+          <div className="flex-1 overflow-auto border rounded-md max-h-1/2">
             <table className="min-w-full border-separate border-spacing-0 text-sm">
               <thead className="bg-gray-100 sticky top-0 z-10 shadow-sm">
                 <tr>
@@ -1975,6 +1997,11 @@ export default function ProductTable() {
               Save List
             </button>
           </div>
+          {/* <p className='flex'>{itemsList.map(item=>(
+            <span key={item._id}>
+              <span>{item.name}</span>
+            </span>
+          ))}</p> */}
         </div>
       ) : (
         <ul className="flex flex-col gap-y-4">

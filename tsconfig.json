@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -19,16 +23,25 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": [
+        "./src/*"
+      ]
     }
   },
   "include": [
     "next-env.d.ts",
     "**/*.ts",
     "**/*.tsx",
+    "**/*.mts",
+    "src/app/test2/page.js",
+    "src/app/map/page.jsx",
+    "src/components/features/ProfilePage.jsx",
+    "src/app/manage/profile/page.jsx",
+    "src/components/GoogleMapsProvider.jsx",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
-    "**/*.mts"
-, "src/app/test2/page.js", "src/app/map/page.jsx"  ],
-  "exclude": ["node_modules"]
+    ".next/dev/types/**/*.ts"
+, "src/components/layout/Sidebar.jsx", "src/app/login/page.jsx", "src/components/WebSocketComponent.jsx", "src/app/map/layout.jsx", "src/app/orders/not-approved/page.jsx", "src/components/features/WelcomeBanner.jsx", "src/app/orders/[id]/page.jsz", "src/app/orders/completed/page.jsx"  ],
+  "exclude": [
+    "node_modules"
+  ]
 }

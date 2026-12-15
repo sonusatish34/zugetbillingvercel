@@ -5,7 +5,7 @@ import { FinancialOverviewCards } from '@/components/features/FinancialOverviewC
 import { PaymentsTable } from '@/components/features/PaymentsTable';
 import { Button } from '@/components/ui/Button';
 import { Payment, FinancialOverview } from '@/types';
-import { Upload, Plus, DollarSign, Lock, ShoppingBag, FileText } from 'lucide-react';
+import { Upload, Plus, IndianRupee, Lock, ShoppingBag, FileText } from 'lucide-react';
 
 // Generate mock payments data
 const generateMockPayments = (): Payment[] => {
@@ -35,7 +35,7 @@ const generateMockOverview = (): FinancialOverview[] => {
       value: '₹250,000',
       trend: '5.62% from last month',
       trendType: 'up',
-      icon: DollarSign,
+      icon: IndianRupee,
       iconColor: 'bg-purple-600',
     },
     {
