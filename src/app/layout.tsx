@@ -24,7 +24,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
           <QueryClientProvider client={queryClient}>
             <AuthGate>
               {isLoginPage ? children : <DashboardLayout>{children}</DashboardLayout>}
-              <WebSocketComponent />
+              {/* <WebSocketComponent /> */}
             </AuthGate>
           </QueryClientProvider>
         </ThemeProvider>
